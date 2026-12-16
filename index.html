@@ -236,6 +236,83 @@ transition-duration:.01ms!important
 #authMessage{min-height:22px;margin-top:10px;font-size:13px;color:#174ea6}
 @media(max-width:600px){.account-menu{right:50%;transform:translateX(50%)}}
 
+
+/* BSH Asistan */
+#bsh-chat-launcher{position:fixed;right:24px;bottom:24px;z-index:9998;border:0;border-radius:999px;background:#e52b3a;color:#fff;padding:13px 19px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #10243b35;font-weight:800;cursor:pointer}
+#bsh-chat-launcher .bot-mini{width:34px;height:34px;border-radius:50%;background:#fff;color:#10243b;display:grid;place-items:center;font-size:21px}
+#bsh-chat{position:fixed;right:24px;bottom:88px;width:min(390px,calc(100vw - 28px));height:min(610px,calc(100vh - 120px));z-index:9999;background:#fff;border:1px solid #dce4ee;border-radius:19px;box-shadow:0 18px 60px #10243b35;display:none;overflow:hidden;flex-direction:column;font-family:Arial,sans-serif;color:#172337}
+#bsh-chat.open{display:flex}
+.bsh-chat-head{background:linear-gradient(120deg,#10243b,#1769aa);color:#fff;padding:16px;display:flex;align-items:center;gap:11px}
+.bsh-bot-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#10243b;font-size:28px;border:2px solid #b9dcff}
+.bsh-chat-head strong{display:block;font-size:15px}.bsh-chat-head small{display:block;color:#d5e9ff;margin-top:4px;font-size:11px}
+#bsh-chat-close{margin-left:auto;background:transparent;color:white;font-size:24px;padding:4px 8px}
+#bsh-chat-messages{flex:1;overflow:auto;padding:15px;background:#f5f7fb;display:flex;flex-direction:column;gap:10px}
+.bsh-bubble{max-width:88%;padding:11px 13px;border-radius:14px;line-height:1.5;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bsh-bubble.bot{background:#fff;border:1px solid #e1e7ef;align-self:flex-start;border-bottom-left-radius:4px}
+.bsh-bubble.user{background:#1769aa;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bsh-chat-controls{padding:12px;border-top:1px solid #e5eaf1;background:#fff}
+#bsh-brand-select{width:100%;padding:10px;border:1px solid #dce2ec;border-radius:9px;margin-bottom:8px;background:#fff;color:#172337}
+#bsh-chat-form{display:flex;gap:8px;align-items:flex-end}
+#bsh-chat-input{flex:1;min-width:0;resize:none;height:44px;max-height:100px;border:1px solid #dce2ec;border-radius:10px;padding:11px;font:13px Arial}
+#bsh-chat-send{background:#e52b3a;color:#fff;border:0;border-radius:10px;padding:12px 15px;font-weight:bold;cursor:pointer}
+#bsh-chat-send:disabled{opacity:.55;cursor:not-allowed}
+#bsh-chat-note{font-size:10px;color:#7b8797;margin-top:7px;line-height:1.4}
+#bsh-chat-login{font-size:12px;color:#a42632;margin:0 0 8px;display:none}
+.bsh-ticket-line{font-size:11px;color:#64748b;padding:0 14px 8px;background:#fff}
+@media(max-width:520px){#bsh-chat-launcher{right:14px;bottom:14px}#bsh-chat{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(590px,calc(100dvh - 92px))}}
+
+/* BSH ASISTAN - yalıtılmış, taşmayan sohbet arayüzü */
+#bsh-chat, #bsh-chat *{box-sizing:border-box!important}
+#bsh-chat{
+  position:fixed!important; right:24px!important; bottom:88px!important;
+  width:410px!important; max-width:calc(100vw - 32px)!important;
+  height: min(640px, calc(100dvh - 120px))!important;
+  min-height:360px!important; padding:0!important; margin:0!important;
+  display:none; flex-direction:column!important; align-items:stretch!important;
+  background:#fff!important; color:#172337!important; overflow:hidden!important;
+  border:1px solid #dce4ee!important; border-radius:22px!important;
+  box-shadow:0 22px 70px rgba(10,32,58,.28)!important;
+  isolation:isolate!important; text-align:left!important;
+}
+#bsh-chat.open{display:flex!important}
+#bsh-chat .bsh-chat-head{
+  width:100%!important; min-height:88px!important; flex:0 0 auto!important;
+  display:flex!important; flex-direction:row!important; align-items:center!important;
+  gap:13px!important; padding:17px 18px!important; margin:0!important;
+  background:linear-gradient(120deg,#10243b 0%,#1769aa 100%)!important;
+  color:#fff!important; border:0!important;
+}
+#bsh-chat .bsh-bot-avatar{
+  display:grid!important; place-items:center!important; flex:0 0 52px!important;
+  width:52px!important; height:52px!important; border-radius:50%!important;
+  background:#fff!important; color:#10243b!important; font-size:29px!important;
+  border:2px solid #c6e3ff!important;
+}
+#bsh-chat .bsh-chat-head strong{display:block!important;color:#fff!important;font-size:17px!important;line-height:1.25!important;font-weight:800!important}
+#bsh-chat .bsh-chat-head small{display:block!important;color:#e0efff!important;font-size:11px!important;line-height:1.4!important;margin-top:5px!important}
+#bsh-chat #bsh-chat-close{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;margin-left:auto!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.15)!important;color:#fff!important;font-size:25px!important;line-height:1!important;cursor:pointer!important}
+#bsh-chat .bsh-ticket-line{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:10px 16px!important;background:#f0f6fc!important;color:#52657c!important;font-size:11px!important;line-height:1.4!important;border-bottom:1px solid #e4ebf3!important}
+#bsh-chat #bsh-chat-messages{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;min-height:0!important;margin:0!important;padding:18px!important;overflow-y:auto!important;overflow-x:hidden!important;background:#f6f8fb!important}
+#bsh-chat .bsh-bubble{display:block!important;position:static!important;float:none!important;width:fit-content!important;max-width:86%!important;min-width:0!important;margin:0!important;padding:12px 15px!important;border-radius:16px!important;font-family:Arial,sans-serif!important;font-size:13px!important;line-height:1.55!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;box-shadow:0 2px 7px rgba(20,40,70,.05)!important}
+#bsh-chat .bsh-bubble.bot{align-self:flex-start!important;background:#fff!important;color:#24364b!important;border:1px solid #e3eaf2!important;border-bottom-left-radius:5px!important}
+#bsh-chat .bsh-bubble.user{align-self:flex-end!important;background:#1769aa!important;color:#fff!important;border:1px solid #1769aa!important;border-bottom-right-radius:5px!important}
+#bsh-chat .bsh-chat-controls{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;padding:13px 15px 12px!important;background:#fff!important;border-top:1px solid #e5eaf1!important}
+#bsh-chat #bsh-chat-login{display:none;margin:0 0 9px!important;padding:9px 10px!important;border-radius:9px!important;background:#fff5f5!important;color:#a42632!important;font-size:11px!important;line-height:1.4!important}
+#bsh-chat #bsh-brand-select{display:block!important;width:100%!important;height:40px!important;margin:0 0 9px!important;padding:0 11px!important;border:1px solid #dce4ee!important;border-radius:10px!important;background:#fff!important;color:#24364b!important;font:13px Arial,sans-serif!important}
+#bsh-chat #bsh-chat-form{display:flex!important;flex-direction:row!important;align-items:flex-end!important;gap:8px!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+#bsh-chat #bsh-chat-input{display:block!important;flex:1 1 auto!important;width:0!important;min-width:0!important;height:46px!important;min-height:46px!important;max-height:90px!important;margin:0!important;padding:12px!important;resize:vertical!important;border:1px solid #d7e0eb!important;border-radius:11px!important;background:#fff!important;color:#172337!important;font:13px Arial,sans-serif!important;outline:none!important}
+#bsh-chat #bsh-chat-input:focus{border-color:#1769aa!important;box-shadow:0 0 0 3px rgba(23,105,170,.10)!important}
+#bsh-chat #bsh-chat-send{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;height:46px!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:11px!important;background:#e52b3a!important;color:#fff!important;font:bold 13px Arial,sans-serif!important;cursor:pointer!important}
+#bsh-chat #bsh-chat-send:disabled{opacity:.55!important;cursor:not-allowed!important}
+#bsh-chat #bsh-chat-note{display:block!important;margin:9px 1px 0!important;padding:0!important;color:#8491a1!important;font-size:10px!important;line-height:1.4!important}
+#bsh-chat-launcher{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:54px!important;padding:8px 18px!important;border:0!important;border-radius:999px!important;background:linear-gradient(110deg,#e52b3a,#0755c9)!important;color:#fff!important;font:800 14px Arial,sans-serif!important;box-shadow:0 9px 28px rgba(16,36,59,.25)!important}
+#bsh-chat-launcher .bot-mini{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:#fff!important;color:#10243b!important;font-size:22px!important}
+@media(max-width:520px){
+ #bsh-chat{right:10px!important;bottom:78px!important;width:calc(100vw - 20px)!important;max-width:none!important;height:min(620px,calc(100dvh - 96px))!important;min-height:330px!important}
+ #bsh-chat-launcher{right:14px!important;bottom:14px!important}
+ #bsh-chat .bsh-chat-head{min-height:78px!important;padding:13px 14px!important}
+ #bsh-chat #bsh-chat-messages{padding:14px!important}
+}
 </style>
 </head>
 
@@ -412,6 +489,34 @@ Yol Tarifi
 <p>Bu site bağımsız işletme tanıtımı içindir; markaların resmî web sitesi değildir.</p>
 </footer>
 
+
+<!-- BSH Asistan sohbet penceresi -->
+<button id="bsh-chat-launcher" type="button" aria-label="BSH Asistanı aç">
+  <span class="bot-mini">🤖</span><span>BSH Asistan</span>
+</button>
+<section id="bsh-chat" aria-label="BSH Asistan sohbeti">
+  <div class="bsh-chat-head">
+    <div class="bsh-bot-avatar" aria-hidden="true">🤖</div>
+    <div><strong>BSH Asistan</strong><small>Yapay zekâ destekli müşteri desteği</small></div>
+    <button id="bsh-chat-close" type="button" aria-label="Sohbeti kapat">×</button>
+  </div>
+  <div class="bsh-ticket-line" id="bsh-ticket-line">Bosch • Siemens • Profilo • Gaggenau cihazları için destek</div>
+  <div id="bsh-chat-messages" aria-live="polite">
+    <div class="bsh-bubble bot">Merhaba! Ben BSH Asistan. Bosch, Siemens, Profilo ve Gaggenau cihazlarınızla ilgili yardımcı olabilirim. Önce cihazınızın markasını seçin.</div>
+  </div>
+  <div class="bsh-chat-controls">
+    <p id="bsh-chat-login">Sohbeti ve servis talebinizi kaydetmek için önce hesabınıza giriş yapın.</p>
+    <select id="bsh-brand-select" aria-label="Cihaz markası">
+      <option value="">Cihaz markasını seçin</option><option>Bosch</option><option>Siemens</option><option>Profilo</option><option>Gaggenau</option>
+    </select>
+    <form id="bsh-chat-form">
+      <textarea id="bsh-chat-input" maxlength="1500" placeholder="Mesajınızı yazın..." aria-label="Mesajınız"></textarea>
+      <button id="bsh-chat-send" type="submit">Gönder</button>
+    </form>
+    <div id="bsh-chat-note">Güvenliğiniz için cihazın elektrik aksamını açmayın veya sökmeyin. Acil tehlikede cihazdan uzaklaşın ve yetkili destek alın.</div>
+  </div>
+</section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -419,6 +524,17 @@ const SUPABASE_URL="https://ufyyktnacwkuhgygpwmk.supabase.co";
 const SUPABASE_KEY="sb_publishable_MuXk3-3p42wI0w6zk5v5jA_ajJW7yKC";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function bshAsistanaSor(mesaj, history = []) {
+  const { data, error } = await db.functions.invoke("bsh-asistan", {
+    body: {
+      message: mesaj,
+      history: history
+    }
+  });
+
+  if (error) throw error;
+  return data.reply;
+}
 let authMode="login";
 function hesapMenusu(){document.getElementById("accountMenu").classList.toggle("open")}
 document.addEventListener("click",function(event){
@@ -585,7 +701,53 @@ obs.unobserve(entry.target);
 
 hedefler.forEach(el=>observer.observe(el));
 })();
+
+
+// BSH Asistan: Mesajlar Supabase Edge Function üzerinden güvenli biçimde işlenir.
+let bshTicketId=null;
+const bshChat=document.getElementById('bsh-chat');
+const bshMessages=document.getElementById('bsh-chat-messages');
+const bshInput=document.getElementById('bsh-chat-input');
+const bshBrand=document.getElementById('bsh-brand-select');
+const bshSend=document.getElementById('bsh-chat-send');
+function bshBubble(text,who='bot'){
+  const el=document.createElement('div');el.className='bsh-bubble '+who;el.textContent=text;bshMessages.appendChild(el);bshMessages.scrollTop=bshMessages.scrollHeight;return el;
+}
+document.getElementById('bsh-chat-launcher').addEventListener('click',()=>bshChat.classList.add('open'));
+document.getElementById('bsh-chat-close').addEventListener('click',()=>bshChat.classList.remove('open'));
+async function bshAuthState(){
+  const {data:{session}}=await db.auth.getSession();
+  document.getElementById('bsh-chat-login').style.display=session?'none':'block';
+  bshInput.disabled=!session;bshBrand.disabled=!session;bshSend.disabled=!session;
+  if(!session){bshInput.placeholder='Önce hesabınıza giriş yapın...';}
+  else{bshInput.placeholder='Mesajınızı yazın...';}
+}
+db.auth.onAuthStateChange(()=>setTimeout(bshAuthState,0));
+bshAuthState();
+document.getElementById('bsh-chat-form').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const message=bshInput.value.trim();const brand=bshBrand.value;
+  if(!message)return;
+  if(!brand){bshBubble('Devam etmek için cihazınızın markasını seçin.');return;}
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){bshBubble('Sohbeti başlatmak için önce Giriş Yap bölümünden hesabınıza giriş yapın.');return;}
+  bshBubble(message,'user');bshInput.value='';bshSend.disabled=true;
+  const waiting=bshBubble('Yanıt hazırlanıyor...');
+  try{
+    const response=await fetch(SUPABASE_URL+'/functions/v1/bsh-asistan',{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':SUPABASE_KEY},
+      body:JSON.stringify({message,brand,ticket_id:bshTicketId})
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Asistan şu anda yanıt veremiyor.');
+    waiting.textContent=result.reply||'Mesajınız alındı.';
+    if(result.ticket_id){bshTicketId=result.ticket_id;document.getElementById('bsh-ticket-line').textContent='Servis talebi #'+result.ticket_id.slice(0,8)+' • '+brand;}
+  }catch(err){waiting.textContent='Bağlantı hatası: '+err.message+' Lütfen daha sonra tekrar deneyin.';}
+  finally{bshSend.disabled=false;bshInput.focus();}
+});
+
 </script>
+
 
 </body>
 </html>
