@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSH Servis Kahramanmaraş</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172337}
+header{background:#10243b;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#e52b3a}
+nav{display:flex;gap:25px}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold;transition:.3s}
+nav a:hover{color:#ef4754}
+.hero{background:linear-gradient(120deg,#0b1c30,#123e65,#1769aa);color:white;padding:110px 8%;min-height:510px;display:flex;align-items:center}
+.hero-content{max-width:850px}
+.hero small{color:#a9d8ff;letter-spacing:4px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:22px 0}
+.hero p{font-size:18px;color:#dce8f5;max-width:650px;line-height:1.8}
+.btn{display:inline-block;background:#e52b3a;color:white;padding:15px 27px;border-radius:8px;text-decoration:none;margin-top:28px;font-weight:bold;transition:.3s}
+.btn:hover{background:#bd1828;transform:translateY(-3px)}
+section{padding:85px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:#1769aa;font-weight:bold;letter-spacing:3px}
+.heading h2{font-size:clamp(28px,4vw,40px);color:#10243b;margin:12px 0}
+.heading p{color:#718096}
+.brands,.services{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:white;border:1px solid #e5eaf0;border-radius:17px;padding:35px 22px;text-align:center;box-shadow:0 8px 30px #10243b0c;transition:all .45s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 40px #10243b20}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;margin-bottom:17px;transition:.4s}
+.card p{color:#718096;line-height:1.7;font-size:14px}
+.bosch{color:#e31e30}
+.siemens{color:#263849}
+.profilo{color:#1474b8}
+.gaggenau{color:#171717}
+
+/* MARKA RENK ANİMASYONLARI */
+.brands .card:nth-child(1):hover{
+background:linear-gradient(135deg,#fff,#ffe0e4);
+border-color:#e31e30;
+}
+.brands .card:nth-child(2):hover{
+background:linear-gradient(135deg,#fff,#dce4ed);
+border-color:#263849;
+}
+.brands .card:nth-child(3):hover{
+background:linear-gradient(135deg,#fff,#d8edff);
+border-color:#1474b8;
+}
+.brands .card:nth-child(4):hover{
+background:linear-gradient(135deg,#fff,#d7d7d7);
+border-color:#171717;
+}
+.brands .card:hover .brand{transform:scale(1.13)}
+.icon{font-size:38px;margin-bottom:18px}
+.services .card:hover{background:linear-gradient(145deg,#fff,#eaf3fb)}
+.about{background:linear-gradient(120deg,#10243b,#164c78);color:white;text-align:center}
+.about h2{font-size:36px;margin-bottom:18px}
+.about p{max-width:780px;margin:auto;color:#dce8f5;line-height:1.9}
+.contact{text-align:center;background:#fff}
+.contact h2{font-size:35px;color:#10243b;margin-bottom:15px}
+.contact p{color:#718096}
+footer{background:#091827;color:#cbd5e1;padding:40px 8%;text-align:center}
+footer strong{color:white;font-size:20px}
+footer p{margin-top:12px;font-size:13px}
+@media(max-width:900px){
+.brands,.services{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+header{flex-direction:column;gap:18px}
+nav{gap:13px;flex-wrap:wrap;justify-content:center}
+nav a{font-size:12px}
+.brands,.services{grid-template-columns:1fr}
+.hero{padding:75px 7%;min-height:430px}
+section{padding:65px 7%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BSH <span>SERVİS</span></div>
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#markalar">Markalar</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#hakkimizda">Hakkımızda</a>
+<a href="#iletisim">İletişim</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="anasayfa">
+<div class="hero-content">
+<small>KAHRAMANMARAŞ SERVİS HİZMETLERİ</small>
+<h1>Beyaz eşyanız için güvenilir servis desteği.</h1>
+<p>Bosch, Siemens, Profilo ve Gaggenau markaları için servis taleplerinizi kolayca iletebilirsiniz.</p>
+<a href="#iletisim" class="btn">Servis Talebi Oluştur</a>
+</div>
+</div>
+
+<section id="markalar">
+<div class="heading">
+<small>MARKALARIMIZ</small>
+<h2>Hizmet Verdiğimiz Markalar</h2>
+<p>Her markaya özel hizmet ve destek.</p>
+</div>
+<div class="brands">
+<div class="card">
+<div class="brand bosch">BOSCH</div>
+<p>Bosch marka beyaz eşyalar için servis desteği.</p>
+</div>
+<div class="card">
+<div class="brand siemens">SIEMENS</div>
+<p>Siemens marka beyaz eşyalar için servis desteği.</p>
+</div>
+<div class="card">
+<div class="brand profilo">Profilo</div>
+<p>Profilo marka beyaz eşyalar için servis desteği.</p>
+</div>
+<div class="card">
+<div class="brand gaggenau">GAGGENAU</div>
+<p>Gaggenau ürünleri için servis desteği.</p>
+</div>
+</div>
+</section>
+
+<section id="hizmetler">
+<div class="heading">
+<small>HİZMETLERİMİZ</small>
+<h2>Size Nasıl Yardımcı Olabiliriz?</h2>
+<p>Servis ihtiyaçlarınız için iletişim kurabilirsiniz.</p>
+</div>
+<div class="services">
+<div class="card">
+<div class="icon">⚙️</div>
+<h3>Arıza Tespiti</h3>
+<p>Ürün arızalarının değerlendirilmesi.</p>
+</div>
+<div class="card">
+<div class="icon">🔧</div>
+<h3>Teknik Servis</h3>
+<p>Servis ve onarım süreçleri.</p>
+</div>
+<div class="card">
+<div class="icon">🏠</div>
+<h3>Yerinde Destek</h3>
+<p>Uygun durumlarda adresinizde hizmet.</p>
+</div>
+<div class="card">
+<div class="icon">☎️</div>
+<h3>Müşteri Desteği</h3>
+<p>Servis talepleri ve bilgilendirme.</p>
+</div>
+</div>
+</section>
+
+<section class="about" id="hakkimizda">
+<h2>BSH Servis Kahramanmaraş</h2>
+<p>Servis ihtiyaçlarınız için bizimle iletişime geçebilir, ürününüzle ilgili bilgi ve servis talebinizi kolayca iletebilirsiniz.</p>
+</section>
+
+<section class="contact" id="iletisim">
+<h2>Bizimle İletişime Geçin</h2>
+<p>Telefon ve WhatsApp iletişim bilgilerimiz yakında burada olacak.</p>
+<a href="#iletisim" class="btn">İletişim Bilgileri</a>
+</section>
+</main>
+
+<footer>
+<strong>BSH SERVİS KAHRAMANMARAŞ</strong>
+<p>Bosch • Siemens • Profilo • Gaggenau</p>
+<p>Bu site bağımsız işletme tanıtımı içindir; markaların resmî web sitesi değildir.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+BSH Servis Kahramanmaraş - web sitesi taslağı
+
+Cloudflare Pages'e index.html dosyasını yükleyin.
+
+YAYINA ALMADAN ÖNCE:
+1. [TELEFON NUMARASI EKLENECEK] alanlarını gerçek işletme telefonuyla değiştirin.
+2. WhatsApp bağlantısı için telefon numarasını ülke koduyla (90...) ekleyin.
+3. Açık adresi, hizmet verilen ilçeleri ve çalışma saatlerini işletme sahibiyle doğrulayın.
+4. İşletmenin yetkili servis unvanı ve kullanabileceği logo/marka materyallerini doğrulayın.
+5. Örnek hizmet başlıklarını gerçekten sunulan hizmetlere göre düzenleyin.
+
+Bu taslak resmî Bosch/Siemens/Profilo sitesi değildir.
