@@ -202,6 +202,22 @@ animation-iteration-count:1!important;
 transition-duration:.01ms!important
 }
 }
+.admin-badge{
+  color:#fff;
+  font-size:13px;
+  font-weight:bold;
+  background:#e52b3a;
+  padding:9px 14px;
+  border-radius:8px;
+  white-space:nowrap;
+}
+.admin-badge span{
+  display:block;
+  font-size:9px;
+  text-align:center;
+  margin-top:3px;
+  color:#ffe1e4;
+}
 </style>
 </head>
 
@@ -216,6 +232,10 @@ transition-duration:.01ms!important
 <a href="#hakkimizda">Hakkımızda</a>
 <a href="#iletisim">İletişim</a>
 </nav>
+<div id="adminBadge" class="admin-badge" style="display:none">
+  👤 HÜSEYİN TÜRK
+  <span>YÖNETİCİ</span>
+</div>
 </header>
 
 <main>
@@ -357,6 +377,18 @@ const SUPABASE_URL="https://ufyyktnacwkuhgygpwmk.supabase.co";
 const SUPABASE_KEY="sb_publishable_MuXk3-3p42wI0w6zk5v5jA_ajJW7yKC";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function adminIsminiGoster(){
+  const {data:{session}} = await db.auth.getSession();
+
+  document.getElementById("adminBadge").style.display =
+    session ? "block" : "none";
+}
+
+adminIsminiGoster();
+
+db.auth.onAuthStateChange(() => {
+  adminIsminiGoster();
+});
 
 async function siteIceriginiYukle(){
 try{
