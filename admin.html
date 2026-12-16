@@ -42,13 +42,13 @@ nav button.active{background:#174ea6;color:white}
 
 <div id="login">
 <h2>BSH Servis Yönetim Paneli</h2>
-<p>Yönetici hesabınızla giriş yapın.</p>
+<p>Yalnızca yetkili yönetici hesabı erişebilir.</p>
 
-<input id="email" type="email" placeholder="E-posta adresi">
-<input id="sifre" type="password" placeholder="Şifre">
+<input id="email" type="email" placeholder="E-posta adresi" autocomplete="username">
+<input id="sifre" type="password" placeholder="Şifre" autocomplete="current-password">
 
-<button id="loginButton" style="width:100%;margin-top:15px" onclick="giris()">Giriş Yap</button>
-
+<button id="loginButton" style="width:100%;margin-top:15px" onclick="giris()">Yönetici Girişi</button>
+<button style="width:100%;margin-top:10px;background:#fff;color:#172337;border:1px solid #dce2ec" onclick="googleGiris()">Google ile Giriş</button>
 <div id="durum"></div>
 </div>
 
@@ -191,41 +191,29 @@ function mesaj(yazi){
 document.getElementById("message").textContent=yazi;
 }
 
-async function giris(){
+function adminMi(user){
+return !!user && user.email?.toLowerCase()==="bshservis@gmail.com" && user.app_metadata?.role==="admin";
+}
 
+async function giris(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("sifre").value;
 const durum=document.getElementById("durum");
 const button=document.getElementById("loginButton");
-
-if(!email||!password){
-durum.textContent="E-posta ve şifre gir.";
-return;
-}
-
-button.disabled=true;
-durum.textContent="Giriş kontrol ediliyor...";
-
+if(!email||!password){durum.textContent="E-posta ve şifre gir.";return;}
+button.disabled=true;durum.textContent="Giriş kontrol ediliyor...";
 try{
-
-const {error}=await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error) throw error;
-
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error)throw error;
+if(!adminMi(data.user)){await db.auth.signOut();throw new Error("Bu hesap yönetici olarak yetkilendirilmemiş.");}
 await paneliAc();
-
-}catch(error){
-
-durum.textContent="Giriş hatası: "+error.message;
-
-}finally{
-
-button.disabled=false;
-
+}catch(error){durum.textContent="Giriş hatası: "+error.message;}
+finally{button.disabled=false;}
 }
+
+async function googleGiris(){
+const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("?")[0]}});
+if(error)document.getElementById("durum").textContent="Google girişi: "+error.message;
 }
 
 async function paneliAc(){
@@ -233,6 +221,16 @@ async function paneliAc(){
 const durum=document.getElementById("durum");
 
 try{
+
+const {data:sessionData,error:sessionError}=await db.auth.getSession();
+if(sessionError)throw sessionError;
+if(!adminMi(sessionData.session?.user)){
+  await db.auth.signOut();
+  document.getElementById("app").style.display="none";
+  document.getElementById("login").style.display="block";
+  durum.textContent="Bu sayfa yalnızca yetkili yöneticiye açıktır.";
+  return;
+}
 
 durum.textContent="Panel yükleniyor...";
 
@@ -676,6 +674,18 @@ document.getElementById("durum").textContent=
 }
 
 }
+
+db.auth.onAuthStateChange((event, session)=>{
+  if(event==="SIGNED_OUT"){
+    document.getElementById("app").style.display="none";
+    document.getElementById("login").style.display="block";
+  }else if(session && !adminMi(session.user)){
+    db.auth.signOut();
+    document.getElementById("app").style.display="none";
+    document.getElementById("login").style.display="block";
+    document.getElementById("durum").textContent="Bu sayfa yalnızca yetkili yöneticiye açıktır.";
+  }
+});
 
 baslangic();
 

@@ -218,6 +218,24 @@ transition-duration:.01ms!important
   margin-top:3px;
   color:#ffe1e4;
 }
+
+.account-wrap{position:relative;flex-shrink:0}
+.account-trigger{border:0;background:#e52b3a;color:#fff;padding:11px 15px;border-radius:9px;font-weight:700;cursor:pointer}
+.account-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:245px;background:#fff;color:#172337;border-radius:13px;padding:10px;box-shadow:0 12px 35px #0003;z-index:300}
+.account-menu.open{display:block}
+.account-user{padding:10px;border-bottom:1px solid #e7ebf1;margin-bottom:6px;font-weight:700;overflow-wrap:anywhere}
+.account-menu button,.account-menu a{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:#fff;color:#172337;text-decoration:none;border-radius:8px;font-weight:600;cursor:pointer}
+.account-menu button:hover,.account-menu a:hover{background:#f0f4fa}
+.auth-modal{display:none;position:fixed;inset:0;background:#071827bb;z-index:500;align-items:center;justify-content:center;padding:18px}
+.auth-modal.open{display:flex}
+.auth-card{background:#fff;color:#172337;width:min(420px,100%);padding:25px;border-radius:16px;box-shadow:0 20px 60px #0004}
+.auth-card input{width:100%;padding:12px;margin:8px 0;border:1px solid #d8e0eb;border-radius:8px}
+.auth-card button{width:100%;padding:12px;border:0;border-radius:8px;margin-top:9px;font-weight:700;cursor:pointer;background:#174ea6;color:white}
+.auth-card .google{background:#fff;color:#172337;border:1px solid #d8e0eb}
+.auth-card .secondary{background:#edf1f6;color:#172337}
+#authMessage{min-height:22px;margin-top:10px;font-size:13px;color:#174ea6}
+@media(max-width:600px){.account-menu{right:50%;transform:translateX(50%)}}
+
 </style>
 </head>
 
@@ -232,11 +250,35 @@ transition-duration:.01ms!important
 <a href="#hakkimizda">Hakkımızda</a>
 <a href="#iletisim">İletişim</a>
 </nav>
-<div id="adminBadge" class="admin-badge" style="display:none">
-  👤 HÜSEYİN TÜRK
-  <span>YÖNETİCİ</span>
+<div class="account-wrap">
+  <button class="account-trigger" id="accountTrigger" type="button" onclick="hesapMenusu()">👤 Hesabım ▾</button>
+  <div class="account-menu" id="accountMenu">
+    <div class="account-user" id="accountUser">Ziyaretçi</div>
+    <div id="signedOutActions">
+      <button type="button" onclick="authPencere('signup')">Kayıt Ol</button>
+      <button type="button" onclick="authPencere('login')">Giriş Yap</button>
+      <button type="button" onclick="googleGiris()">Google ile Giriş</button>
+    </div>
+    <div id="signedInActions" style="display:none">
+      <a id="adminPanelLink" href="/admin.html" style="display:none">Yönetim Paneli</a>
+      <button type="button" onclick="cikisYap()">Çıkış Yap</button>
+    </div>
+  </div>
 </div>
 </header>
+
+<div class="auth-modal" id="authModal" onclick="if(event.target===this)authKapat()">
+  <div class="auth-card">
+    <h2 id="authTitle">Hesaba Giriş</h2>
+    <p id="authDescription">E-posta adresin ve şifrenle devam et.</p>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="E-posta adresi">
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Şifre">
+    <button type="button" id="authSubmit" onclick="emailIslemi()">Giriş Yap</button>
+    <button type="button" class="google" onclick="googleGiris()">Google ile Giriş Yap</button>
+    <button type="button" class="secondary" onclick="authKapat()">Kapat</button>
+    <div id="authMessage" role="status"></div>
+  </div>
+</div>
 
 <main>
 
@@ -377,18 +419,59 @@ const SUPABASE_URL="https://ufyyktnacwkuhgygpwmk.supabase.co";
 const SUPABASE_KEY="sb_publishable_MuXk3-3p42wI0w6zk5v5jA_ajJW7yKC";
 
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-async function adminIsminiGoster(){
-  const {data:{session}} = await db.auth.getSession();
-
-  document.getElementById("adminBadge").style.display =
-    session ? "block" : "none";
-}
-
-adminIsminiGoster();
-
-db.auth.onAuthStateChange(() => {
-  adminIsminiGoster();
+let authMode="login";
+function hesapMenusu(){document.getElementById("accountMenu").classList.toggle("open")}
+document.addEventListener("click",function(event){
+  const wrap=document.querySelector(".account-wrap");
+  if(wrap && !wrap.contains(event.target)) document.getElementById("accountMenu").classList.remove("open");
 });
+function authPencere(mode){
+  authMode=mode;
+  document.getElementById("accountMenu").classList.remove("open");
+  document.getElementById("authTitle").textContent=mode==="signup"?"Hesap Oluştur":"Giriş Yap";
+  document.getElementById("authDescription").textContent=mode==="signup"?"Yeni müşteri hesabını oluştur.":"E-posta adresin ve şifrenle devam et.";
+  document.getElementById("authSubmit").textContent=mode==="signup"?"Kayıt Ol":"Giriş Yap";
+  document.getElementById("authMessage").textContent="";
+  document.getElementById("authModal").classList.add("open");
+}
+function authKapat(){document.getElementById("authModal").classList.remove("open")}
+async function emailIslemi(){
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const msg=document.getElementById("authMessage");
+  if(!email||!password){msg.textContent="E-posta ve şifre alanlarını doldur.";return}
+  msg.textContent="İşlem yapılıyor...";
+  try{
+    if(authMode==="signup"){
+      const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});
+      if(error)throw error;
+      msg.textContent=data.session?"Hesabın oluşturuldu.":"Kayıt alındı. E-postana gelen doğrulama bağlantısını kontrol et.";
+      await hesapDurumunuGuncelle();
+    }else{
+      const {error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      authKapat();
+      await hesapDurumunuGuncelle();
+    }
+  }catch(e){msg.textContent="Hata: "+e.message}
+}
+async function googleGiris(){
+  const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin}});
+  if(error)document.getElementById("authMessage").textContent="Google girişi: "+error.message;
+}
+async function cikisYap(){await db.auth.signOut();document.getElementById("accountMenu").classList.remove("open")}
+async function hesapDurumunuGuncelle(){
+  const {data:{session}}=await db.auth.getSession();
+  const user=session?.user;
+  document.getElementById("signedOutActions").style.display=user?"none":"block";
+  document.getElementById("signedInActions").style.display=user?"block":"none";
+  const isAdmin=!!user && user.email?.toLowerCase()==="bshservis@gmail.com" && user.app_metadata?.role==="admin";
+  document.getElementById("accountUser").textContent=!user?"Ziyaretçi":(isAdmin?"HÜSEYİN TÜRK":(user.user_metadata?.full_name||user.email));
+  document.getElementById("adminPanelLink").style.display=isAdmin?"block":"none";
+  document.getElementById("accountTrigger").textContent=isAdmin?"👑 Admin Profili ▾":(user?"👤 Hesabım ▾":"👤 Giriş / Kayıt ▾");
+}
+db.auth.onAuthStateChange(()=>{setTimeout(hesapDurumunuGuncelle,0)});
+hesapDurumunuGuncelle();
 
 async function siteIceriginiYukle(){
 try{
